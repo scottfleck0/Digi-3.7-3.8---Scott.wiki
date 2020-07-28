@@ -34,16 +34,22 @@
 * Test that everything is connected by changing the background colour of the body tag in the css file and doing a console log in the js file.
 ### Draw the sky and the ground as plain colours, blue and green respectively
 * Remove the console log testing code from the js file, and make 2 constants
-* Call these CVS and CTX
-* Use get element by id to grab the canvas from the html file and bring it into the js file so we can draw on it etc.
+* Call these CVS and CTX for canvas and context respectively
+* Use get element by id to grab the canvas from the html file and bring it into the js file so we can draw on it etc
 * Use canvas.getContext for the CTX and give it 2d context
 * From here draw a rectangle which is drawn at 0, 0, and is height and width of the canvas, make this the sky colour
 * Then draw another rectangle which is at the floor height and is the entire width of the canvas and colour it the ground colour
 * Test that this works by opening the html file in google chrome and ensuring that the ground and sky has been drawn
 ### Draw a character which for a start will just be a circle
 * Create a character variable which has an x and y position, a radius, and a colour
-* Use draw arc and context.fill this is filled with (x position, y postition, radius, starting angle, ending angle) fill these variables with the characters variables, for starting and ending angle use 0 and pi * 2. This is because drawArc() works in radians which means that 0 and pi*2 work to make a full circle.
-* Test that this worked by opening the html file and then seeing if the circle was drawn.
+* Use draw arc and context.fill this is filled with (x position, y postition, radius, starting angle, ending angle) fill these variables with the characters variables, for starting and ending angle use 0 and pi * 2. This is because drawArc() works in radians which means that 0 and pi*2 work to make a full circle
+* Test that this worked by opening the html file and then seeing if the circle was drawn how it was expected to
 ### Make the character fall with the effect of gravity (speeding up exponentially)
 * Within the character variable, create y_velocity, set to 0 as the character is stationary for a start 
-* create a seperate variable called 
+* Create a seperate variable called gravity, set this to 1 for a start and then adjust accordingly
+* Make a function called draw
+* Move the code written to draw the background and character into this function and have it at the top of the function
+* Under this, have the characters y velocity be changed by gravity, and then under this, change the characters y position by the y velocity
+* Under this write a request animation frame to recall the draw function so it creates a loop
+* Then at the very bottom of the js file, call the draw function and this should initiate the loop automatically
+* Test that this works by opening the js file, it should run automatically and the character should fall at an ever-increasing speed
