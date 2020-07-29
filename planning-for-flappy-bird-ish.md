@@ -67,4 +67,13 @@
 * then use a switch statement which deals with the event.keycode
 * If the case is 32 (keycode for space bar in javascript), set the up variable to keyState
 * Then in the draw function, create another if statement whos condition is if "controller.up === true"
-* If this condition is true
+* If this condition is true then change the characters y velocity to a negative integer which makes the jump smooth
+* Test this by running the program and trying to make the character jump, it should jump up and slow down before beginning to fall again
+### Create 1 set of pipes
+* Create a variable called pipes, set it to "[]" this makes it an empty array
+* Make a new function called makePipe
+* In this function, create a variable and call it pipe, within this variable make an xPosition, a width, a topY and a gapHeight
+* Make the top y 100 for a start and the x canvas.width - 50. This way it will be visible while we get it sorted
+* Run the make pipe function just before the draw function is called at the bottom of the document, this will mean there is a pipe made already for the first time the draw function is called
+* Then in the draw function, create a for loop which loops around the same amount of times as the pipe array for(var i = 0, i < pipes.length, i++)
+* Every time this loops around 
