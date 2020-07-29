@@ -1,3 +1,5 @@
+
+***
 # Planning:
 ## What do I need to do?
 * Create a skeletal html, js, css file structure with images and audio folder too
@@ -65,4 +67,4 @@
 * then use a switch statement which deals with the event.keycode
 * If the case is 32 (keycode for space bar in javascript), set the up variable to keyState
 * Then in the draw function, create another if statement whos condition is if "controller.up === true"
-* The 
+* If this condition is true
