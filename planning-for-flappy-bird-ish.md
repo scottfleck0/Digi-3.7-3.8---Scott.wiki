@@ -5,7 +5,7 @@
 * Draw the sky and the ground as plain colours, blue and green respectively
 * Draw a character which for a start will just be a circle
 * Make the character fall with the effect of gravity (speeding up exponentially)
-* Make the character stop when it hits the ground
+* Make the character stop falling when it hits the ground
 * Have the player be capable of making the character jump
 * Create 1 set of pipes
 * Make those pipes move
@@ -53,3 +53,16 @@
 * Under this write a request animation frame to recall the draw function so it creates a loop
 * Then at the very bottom of the js file, call the draw function and this should initiate the loop automatically
 * Test that this works by opening the js file, it should run automatically and the character should fall at an ever-increasing speed
+### Make the character stop falling when it hits the ground
+* Use an if statement who's condition is if the characters y is smaller (sitting higher on the screen) than the floor height
+* Take the piece of code which changes the characters y position by the y velocity and put it in the part of the if statement which runs if the condition is true
+* In the part of the condition which runs if the condition is false, write a line that sets the y velocity back to 0, this should stop the character from falling.
+* To test this step, set the characters y to a position in the sky. This will indicate that the program has detected that the character has fallen to the ground
+### Have the player be capable of making the character jump
+* Add a controller variable and within this variable have:
+* A variable called "space" which will eventually be the keystate
+* A variable called keystate which is set to true if the event type is "keydown"
+* then use a switch statement which deals with the event.keycode
+* If the case is 32 (keycode for space bar in javascript), set the up variable to keyState
+* Then in the draw function, create another if statement whos condition is if "controller.up === true"
+* The 
