@@ -26,6 +26,7 @@
 * File - new file, when in this file save as flappy-bird-ish.html
 * Do this 3 times, first as flappy-bird-ish.html, then as flappy-bird-ish.js, and then as flappy-bird-ish.css
 * Then go file - add project folder - new folder and do this twice, calling one folder audio and one folder images
+
 ### Create a basic html, css and js skeleton with all files linked together
 * In the html file, create html tags
 * Within the html tag write a head tag
@@ -34,6 +35,7 @@
 * Under the head tag, within the html tag, create a body tag
 * In this body tag, draw the canvas with the height and width in this tag also give it an id so that it's able to be called in the js file.
 * Test that everything is connected by changing the background colour of the body tag in the css file and doing a console log in the js file.
+
 ### Draw the sky and the ground as plain colours, blue and green respectively
 * Remove the console log testing code from the js file, and make 2 constants
 * Call these CVS and CTX for canvas and context respectively
@@ -42,10 +44,12 @@
 * From here draw a rectangle which is drawn at 0, 0, and is height and width of the canvas, make this the sky colour
 * Then draw another rectangle which is at the floor height and is the entire width of the canvas and colour it the ground colour
 * Test that this works by opening the html file in google chrome and ensuring that the ground and sky has been drawn
+
 ### Draw a character which for a start will just be a circle
 * Create a character variable which has an x and y position, a radius, and a colour
 * Use draw arc and context.fill this is filled with (x position, y postition, radius, starting angle, ending angle) fill these variables with the characters variables, for starting and ending angle use 0 and pi * 2. This is because drawArc() works in radians which means that 0 and pi*2 work to make a full circle
 * Test that this worked by opening the html file and then seeing if the circle was drawn how it was expected to
+
 ### Make the character fall with the effect of gravity (speeding up exponentially)
 * Within the character variable, create y_velocity, set to 0 as the character is stationary for a start 
 * Create a seperate variable called gravity, set this to 1 for a start and then adjust accordingly
@@ -55,6 +59,7 @@
 * Under this write a request animation frame to recall the draw function so it creates a loop
 * Then at the very bottom of the js file, call the draw function and this should initiate the loop automatically
 * Test that this works by opening the js file, it should run automatically and the character should fall at an ever-increasing speed
+
 ### Make the character stop falling when it hits the ground
 * Use an if statement who's condition is if the characters y is smaller (sitting higher on the screen) than the floor height
 * Take the piece of code which changes the characters y position by the y velocity and put it in the part of the if statement which runs if the condition is true
@@ -79,6 +84,14 @@
 * Run the make pipe function just before the draw function is called at the bottom of the document, this will mean there is a pipe made already for the first time the draw function is called
 * Then in the draw function, create a for loop which loops around the same amount of times as the length of the pipes array for(var i = 0, i < pipes.length, i++)
 * Every time this loops around draw 2 rectangles. 1 at (pipes[i].x, pipes[i].topY) and with the dimensions of (pipes[i].width, - pipes[i].topY), the other at (pipes[i].x, pipes[i].topY + pipes[i].gapHeight) and with the dimensions of (pipes[i].width, canvas.height - pipes[i].topY - gapHeight)
-* This should draw a set of pipes 50 pixels in from the right of the screen and the top of the gap should be 100px from the top
+* This should draw a set of pipes 50 pixels in from the right of the screen and the top of the gap should be 100px from the top, test by running the code and checking that it drew properly
 
 ### Make those pipes move
+* At the end of the for loop, add a line of code which says "pipes[i].x -= 1", this will change the x position of the pipes by -1 each time it loops around and will simulate movement.
+* Test this by running the code and checking that the pipes move, if they do move then go back to the makePipe function and when it makes the x position set it to just canvas.width rather than canvas.width-50. This will mean that it draws it just off the edge of the screen so that it cannot be seen and appears to move onto it rather than just appear.
+
+### Make the pipe loop around with a new position of the gap
+* In the for loop for the pipes, where the piece of code to change the x position is, put an if statement around it and have it so that if the condition is true then "pipes[i].x -= 1"
+* if the condition is false then "pipes[i].x = canvas.width"
+* Make the condition " if(pipes[i].x > 0) "
+* This basically means if the pipes x position is bigger than 0, so not off of the left of the screen, then move it by 1 to the left. If it does go off then make the x canvas.width. This puts it back where it started creating a loop
