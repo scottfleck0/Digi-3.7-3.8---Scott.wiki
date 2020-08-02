@@ -95,3 +95,7 @@
 * if the condition is false then "pipes[i].x = canvas.width"
 * Make the condition " if(pipes[i].x > 0) "
 * This basically means if the pipes x position is bigger than 0, so not off of the left of the screen, then move it by 1 to the left. If it does go off then make the x canvas.width. This puts it back where it started creating a loop
+* To change the position of the gap I need another function which makes a random number between minimum and maximum integers. So make a function called "randomValue(min, max)". Min and max in the brackets mean that when i call it i can give min and max values to generate a number between
+* Then in this function have a line which reads "return Math.random() * (max - min) + min". "Math.random()" gives a random value between 0 and 1, including 0, not including 1, if we multiply that by max - min and then add the minimum back on, it gives us a random number in the range between minimum and maximum. This function can be used to give a random y position of the gap in the pipes
+* First of all I need to decide on a min and max height of the gap, I think 20 from the top and bottom will be good. So i need to make this a variable in the pipe variable
+* In the makePipe function where it makes the var pipe, add a line that creates "gapDistanceFromEdge" then use this when the pipes loops back in the for loop in the draw function. When it loops back 
