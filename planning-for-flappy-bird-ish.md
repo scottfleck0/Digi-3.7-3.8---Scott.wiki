@@ -1,5 +1,3 @@
-
-***
 # Planning:
 ## What do I need to do?
 * Create a skeletal html, js, css file structure with images and audio folder too
@@ -25,7 +23,7 @@
 * Open this folder in atom
 * File - new file, when in this file save as flappy-bird-ish.html
 * Do this 3 times, first as flappy-bird-ish.html, then as flappy-bird-ish.js, and then as flappy-bird-ish.css
-* Then go file - add project folder - new folder and do this twice, calling one folder audio and one folder images
+* Then click file - add project folder - new folder and do this twice, calling one folder audio and one folder images
 
 ### Create a basic html, css and js skeleton with all files linked together
 * In the html file, create html tags
@@ -39,7 +37,7 @@
 ### Draw the sky and the ground as plain colours, blue and green respectively
 * Remove the console log testing code from the js file, and make 2 constants
 * Call these CVS and CTX for canvas and context respectively
-* Use get element by id to grab the canvas from the html file and bring it into the js file so we can draw on it etc
+* Use get element by id to grab the canvas from the html file and bring it into the js file so we can us it and draw on it
 * Use canvas.getContext for the CTX and give it 2d context
 * From here draw a rectangle which is drawn at 0, 0, and is height and width of the canvas, make this the sky colour
 * Then draw another rectangle which is at the floor height and is the entire width of the canvas and colour it the ground colour
@@ -68,7 +66,7 @@
 
 ### Have the player be capable of making the character jump
 * Add a controller variable and within this variable have:
-* A variable called "space" which will eventually be the keystate
+** A variable called "space" which will eventually be the keystate
 * A variable called keystate which is set to true if the event type is "keydown"
 * then use a switch statement which deals with the event.keycode
 * If the case is 32 (keycode for space bar in javascript), set the up variable to keyState
@@ -80,7 +78,7 @@
 * Create a variable called pipes, set it to "[]" this makes it an empty array
 * Make a new function called makePipe
 * In this function, create a variable and call it pipe, within this variable make an xPosition, a width, a topY and a gapHeight
-* Make the top y 100 for a start and the x canvas.width - 50. This way it will be visible while we get it sorted
+* Make the top y 100 for a start and the x canvas.width - 50. This way it will be visible while we get it drawn
 * Run the make pipe function just before the draw function is called at the bottom of the document, this will mean there is a pipe made already for the first time the draw function is called
 * Then in the draw function, create a for loop which loops around the same amount of times as the length of the pipes array for(var i = 0, i < pipes.length, i++)
 * Every time this loops around draw 2 rectangles. 1 at (pipes[i].x, pipes[i].topY) and with the dimensions of (pipes[i].width, - pipes[i].topY), the other at (pipes[i].x, pipes[i].topY + pipes[i].gapHeight) and with the dimensions of (pipes[i].width, canvas.height - pipes[i].topY - gapHeight)
@@ -93,9 +91,8 @@
 ### Make the pipe loop around with a new position of the gap
 * In the for loop for the pipes, where the piece of code to change the x position is, put an if statement around it and have it so that if the condition is true then "pipes[i].x -= 1"
 * if the condition is false then "pipes[i].x = canvas.width"
-* Make the condition " if(pipes[i].x > 0) "
-* This basically means if the pipes x position is bigger than 0, so not off of the left of the screen, then move it by 1 to the left. If it does go off then make the x canvas.width. This puts it back where it started creating a loop
-* To change the position of the gap I need another function which makes a random number between minimum and maximum integers. So make a function called "randomValue(min, max)". Min and max in the brackets mean that when i call it i can give min and max values to generate a number between
+* Make the condition " if(pipes[i].x > 0)".   This basically means if the pipes x position is bigger than 0, so not off of the left of the screen, then move it by 1 to the left. If it does go off then make the x canvas.width. This puts it back where it started creating a loop
+* To change the position of the gap I need another function which makes a random number between minimum and maximum integers. So make a function called "randomValue(min, max)". Min and max in the brackets mean that when I call it I can give min and max values to generate a number between
 * Then in this function have a line which reads "return Math.random() * (max - min) + min". "Math.random()" gives a random value between 0 and 1, including 0, not including 1, if we multiply that by max - min and then add the minimum back on, it gives us a random number in the range between minimum and maximum. This function can be used to give a random y position of the gap in the pipes
 * First of all I need to decide on a min and max height of the gap, I think 20 from the top and bottom will be good. So i need to make this a variable in the pipe variable
-* In the makePipe function where it makes the var pipe, add a line that creates "gapDistanceFromEdge" then use this when the pipes loops back in the for loop in the draw function. When it loops back 
+* In the makePipe function where it makes the var pipe, add a line that creates "minPipeHeight" then use this when the pipes loops back in the for loop in the draw function.
