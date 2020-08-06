@@ -98,3 +98,15 @@
 * Set minPipeHeight to 30, and maxPipeHeight 30 + gapHeight
 * Now in the make pipe function, when setting the topY, set it to "randomValue(minPipeHeight, maxPipeHeight)". This sets the top of the gap to a random position between the minimum and maximum pipe heights.
 * Test that this works by having the program run and watching to see if the gap changes to a random location between 30 from the top and 30 from the bottom.
+
+### Have collision detection for the pipes
+* Make a variable at the top of the page which is called badCollision, this will be a boolean variable, set it to false for a start. I'm calling it badCollision because eventually there will be a good collision for coins and the like
+* Create another function which is called collisionDetection
+* Create a for loop which loops around the same number of times as the length of the pipes array
+* In this loop have an if statement with the conditions:
+* character.x + character.radius > pipes[i].x
+* character.x - character.radius < pipes[i].x + pipes[i].width
+* these first two bits will check if the character is within the x values of the pipes. if this is false then return, if this is true then create another if statement with the conditions:
+* character.y - character.radius < pipes[i].topY
+* character.y + character.radius > pipes[i].topY + gapHeight
+* If these are true, then set the variable badCollision to true, if false then return
