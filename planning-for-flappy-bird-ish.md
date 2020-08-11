@@ -44,7 +44,7 @@
 * Test that this works by opening the html file in google chrome and ensuring that the ground and sky has been drawn
 
 ### Draw a character which for a start will just be a circle
-* Create a character variable which has an x and y position, a radius, and a colour
+* Create a character variable which has an x and y position, and a radius
 * Use draw arc and context.fill this is filled with (x position, y postition, radius, starting angle, ending angle) fill these variables with the characters variables, for starting and ending angle use 0 and pi * 2. This is because drawArc() works in radians which means that 0 and pi*2 work to make a full circle
 * Test that this worked by opening the html file and then seeing if the circle was drawn how it was expected to
 
