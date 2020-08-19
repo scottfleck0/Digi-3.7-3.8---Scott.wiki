@@ -98,6 +98,7 @@
 * First of all I need to decide on a min and max height of the gap, I think about 30 px will be good but this might be changed. At the top of the page, create 2 variables underneath the pipe, one called "maxPipeHeight", and the other called "minPipeHeight"
 * Set minPipeHeight to 30, and maxPipeHeight 30 + gapHeight
 * Now in the make pipe function, when setting the topY, set it to "randomValue(minPipeHeight, maxPipeHeight)". This sets the top of the gap to a random position between the minimum and maximum pipe heights.
+* Then in the draw function where the code for drawing the pipes is, in the if state for if the pipe goes off the screen, instead of setting the pipes[i].x to canvas width, remove that line and replace it with pipes.shift so that it removes that pipe from the array. Then call the makePipe function, this will make a new pipe with a random position of the gap.
 * Test that this works by having the program run and watching to see if the gap changes to a random location between 30 from the top and 30 from the bottom.
 
 ### Have collision detection for the pipes
