@@ -12,10 +12,9 @@
 * Make the pipe loop around with a new position of the gap
 * Have collision detection for the pipes
 * Have there be more pipes at a set distance apart
-* Create other obstacles which will just be squares for a start
-* Build collision detection for the new obstacles
-* Create 3 different scoring objects (coins) as an array, which give 1, 5, and 10 points respectively
-* Add collision detection for these which add their respective point values
+* Create a score and the coins
+* Create lives and the Obstacles
+* Have the game run on a game variable with the posibility to stop and restart when you die
 
 ## How will I do this?
 ### Create a skeletal html, js, css file structure with images and audio folder too
@@ -112,3 +111,10 @@
 * character.y - character.radius < pipes[i].topY
 * character.y + character.radius > pipes[i].topY + gapHeight
 * If these are true, then set the variable badCollision to true, if false then return
+
+### Have there be more pipes at a set distance apart
+* Create a new input in the pipe constants constant which will be "SPACEBETWEENPIPES", set this to 100 for a start but it might change
+* In the draw function where it draws the pipes, where it checks if the pipe is on or off the screen to move the pipe, instead of saying if the pipes x is smaller than -pipes width, have the condition be if the pipes[i -1].x is smaller than the canvas width minus the distance betwee  then make a new pipe. This will read the x position of the pipe 1 before it in the array and check whether it is this distance apart
+* Test this by running the code, it should make more pipes when the previous pipe is the space between pipes off the screen
+
+### Create the other things, coins, obstacles etc.
