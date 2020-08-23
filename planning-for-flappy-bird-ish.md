@@ -15,6 +15,7 @@
 * Create a score and the coins
 * Create lives and the Obstacles
 * Have the game run on a game variable with the posibility to stop and restart when you die
+* Create a leaderboard which takes the top 5 scores and displays them. Asking for the players name if they meet the requirements to be on the leaderboard
 
 ## How will I do this?
 ### Create a skeletal html, js, css file structure with images and audio folder too
@@ -117,4 +118,14 @@
 * In the draw function where it draws the pipes, where it checks if the pipe is on or off the screen to move the pipe, instead of saying if the pipes x is smaller than -pipes width, have the condition be if the pipes[i -1].x is smaller than the canvas width minus the distance betwee  then make a new pipe. This will read the x position of the pipe 1 before it in the array and check whether it is this distance apart
 * Test this by running the code, it should make more pipes when the previous pipe is the space between pipes off the screen
 
-### Create the other things, coins, obstacles etc.
+### Create a score and the coins
+* Create a new variable called Score, have this set as 0 for a start.
+* Create a new constant called FLOATCONSTS which will contain the constants for all floating items, in this create a MINY and a MAXY which will be 50 and floorheight - 50. Also create a radius which will be 10 for a start
+* Create a new array called coins, have 3 entries in this list, 3 variables called coin1, coin2, coin3. Within these variables have a variable called score, set it to 1, 5, and 10 respectively. Also have a colour in each one, bronze silver and gold respectively, and an x and a y for each which x will be the canvas width and y will be a random value between the floating constants miny and maxy
+* Create a new function called makeCoin, have this take in "i" so that we can grab a coin out of the array when we call the function.
+* Then in this function draw a circle with the variables for the coins, so it will be:
+  CTX.beginPath();
+  CTX.arc(coins[i].x, coins[i].y, FLOATCONSTS.RADIUS, 0, Math.PI * 2);
+  CTX.fillStyle = coins[i].colour;
+  CTX.fill();
+* Then to call this function, go into the draw function, in the for loop which draws the pipes, under all of this create an if statement whos condition is if "pipes[i].x < CVS.width/2", if true then call the makeCoin function and in the brackets have randomValue(0, coins.length - 1), this will choose a random value between 0 and the coins length - 1. The array is 3 coins long, this means that they are in sapce 0, 1, and 2 in the array because its weird but if i did random
