@@ -114,18 +114,22 @@
 * If these are true, then set the variable badCollision to true, if false then return
 
 ### Have there be more pipes at a set distance apart
-* Create a new input in the pipe constants constant which will be "SPACEBETWEENPIPES", set this to 100 for a start but it might change
+* Create a new input in the pipe constants constant which will be "SPACEBETWEENPIPES", set this to 200 for a start but it might change
 * In the draw function where it draws the pipes, where it checks if the pipe is on or off the screen to move the pipe, instead of saying if the pipes x is smaller than -pipes width, have the condition be if the pipes[i -1].x is smaller than the canvas width minus the distance betwee  then make a new pipe. This will read the x position of the pipe 1 before it in the array and check whether it is this distance apart
 * Test this by running the code, it should make more pipes when the previous pipe is the space between pipes off the screen
 
 ### Create a score and the coins
 * Create a new variable called Score, have this set as 0 for a start.
-* Create a new constant called FLOATCONSTS which will contain the constants for all floating items, in this create a MINY and a MAXY which will be 50 and floorheight - 50. Also create a radius which will be 10 for a start
-* Create a new array called coins, have 3 entries in this list, 3 variables called coin1, coin2, coin3. Within these variables have a variable called score, set it to 1, 5, and 10 respectively. Also have a colour in each one, bronze silver and gold respectively, and an x and a y for each which x will be the canvas width and y will be a random value between the floating constants miny and maxy
-* Create a new function called makeCoin, have this take in "i" so that we can grab a coin out of the array when we call the function.
-* Then in this function draw a circle with the variables for the coins, so it will be:
+* Create a new constant called FLOATCONSTS which will contain the constants for all floating items, in this create a MINY and a MAXY which will be 50 and floorheight - 50.
+* Create a new array called coins, have 3 entries in this list, 3 variables called coin1, coin2, coin3. Within these variables have a variable called score, set it to 1, 5, and 10 respectively. Give them each a radius, 30, 20, and 10 respectively so that the one worth more points is harder to get. Also have a colour in each one, bronze silver and gold respectively, and an x and a y for each which x will be the canvas width + the radius and y will be a random value between the floating constants miny and maxy
+* In the draw function, write this code to draw the coin
   CTX.beginPath();
   CTX.arc(coins[i].x, coins[i].y, FLOATCONSTS.RADIUS, 0, Math.PI * 2);
   CTX.fillStyle = coins[i].colour;
   CTX.fill();
-* Then to call this function, go into the draw function, in the for loop which draws the pipes, under all of this create an if statement whos condition is if "pipes[i].x < CVS.width/2", if true then call the makeCoin function and in the brackets have randomValue(0, coins.length - 1), this will choose a random value between 0 and the coins length - 1. The array is 3 coins long, this means that they are in sapce 0, 1, and 2 in the array because its weird but if i did random
+* Make a new variable at the top of the screen called currentCoin, don't give it a value for a start
+* Write an if statement who's condition is if (pipes[0].x = spacebetweenpipes/2), then if thats true then set the currentCoin variable to a random value between 0 and 2.
+* Take the i from the for loop and replace it with the current coin variable so that it draws the coin which is currently selected.
+* Create a new constant called OBJSPEED, set it to 3 which is what the pipes are moving at at the moment, change the bit of code which moves the pipes to -= OBJSPEED rather than -= 3
+* Write an if statement under the bit that draws the coin and have its condition be if coins[currentCoin].x > 0, if its true then coins[currentCoin].x -= OBJSPEED. Then in the else bit change the coins[currentCoin].x to the CVS.width + coins[currentCoin].radius
+* Test this to see if it draws the coins and it stays the same all the way accross the screen and then changes when it loops back.
