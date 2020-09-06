@@ -1,0 +1,2 @@
+7/9/2020
+I talked to Mr Grimwood and he said that the coins shouldn't land on the pipes, which I was going to fix but had not got round to it yet as I was doing more planning. He also gave me a few ideas about how i could make the game more complex, like having it get harder after a period of time by the pipe hole getting smaller or the pipes getting wider or faster or closer together or a combination of these. I will take this on board and more than likely implement this, but I will get the game complete so far first.
