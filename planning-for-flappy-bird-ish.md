@@ -133,3 +133,32 @@
 * Create a new constant called OBJSPEED, set it to 3 which is what the pipes are moving at at the moment, change the bit of code which moves the pipes to -= OBJSPEED rather than -= 3
 * Write an if statement under the bit that draws the coin and have its condition be if coins[currentCoin].x > 0, if its true then coins[currentCoin].x -= OBJSPEED. Then in the else bit change the coins[currentCoin].x to the CVS.width + coins[currentCoin].radius
 * Test this to see if it draws the coins and it stays the same all the way accross the screen and then changes when it loops back.
+
+## From this point...
+From this point I don't really know how I'm going to code it, but I know I can do it. So I'm going to carry on with planning but be more basic and create a new wiki page which will explain, more in depth, the way I do it, and the cards in the projects will also be a lot more broad.
+
+### Make the coins a set distance apart
+* This will be somehow linked to the pipes array and it will check the pipe in front of it to make sure it is far enough behind it and the one behind to make sure it is far enough in front of it
+
+### Create the other floating objects
+* The other floating objects will just be red squares but will eventually be images. The way I make these will be very similar to the coins.
+* I may end up making an array with all the coins and floating obstacles in it but for now I'm going to try with 2 seperate arrays as it will be more understandable when coding. 
+* The I will draw these with a for loop probably.
+
+### Make the collision detection for all the floating objects
+* This will be almost exactly the same as the collision detection for the pipes, except the contact will add points or remove lives. 
+* So I will need to write a bit of code which write the score, this will be in the top right, and a piece of code which writes the lives, starting at 3 and reducing by 1 if a floating obstacle is hit, and depleting completely to 0 if a pipe is hit.
+
+### Have the Game stop and be able to be restarted when the character dies
+* I'll take the request animation frame for the draw loop out of the draw function and bring it down to a new if statement whos condition is based on a new boolean variable which will be called game. If game = true then re call the the draw function. This will need to be in a new function which i will call loop. It will be called at the bottom of itself so it loops around all the time.
+* If game = false then it will stop running, and I want a leaderboard but thats a job for later. For now I will just have it to be able to be restarted using the I key. To do this I'll add a similar thing in the controller that I have for the spacebar, but instead for the R key
+* The game variable will be changed to false when the lives = 0.
+
+### Now bringing the images in
+* I think i should be able to do this, I'm going to create the images in a pixel drawer and keep them relatively close to a square, this will make the collision detection etc easier, they'll also have a transparent background.
+* I will then need to change a lot of stuff regarding the width and height and the way things are drawn now that everything will be images rather than just rectangles and circles. This will be tedious but definitely doable
+
+### Then get the leaderboard going
+* This will be done through a function which, at the end of each game, will check to see if the score is bigger than any of the 5 scores on the board. If it is it will put itself in its correct spot and the lowest score will be removed.
+
+After this the game should be fully functional so it will just be fine tuning and testing and maybe deciding to put other elements in but I think this will be complete
