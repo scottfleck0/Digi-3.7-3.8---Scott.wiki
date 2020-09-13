@@ -157,7 +157,7 @@ From this point I don't know exactly how I'm going to code it, but I know I can 
 
 ### Have the Game stop and be able to be restarted when the character dies
 * I'll take the request animation frame for the draw loop out of the draw function and bring it down to a new if statement whos condition is based on a new boolean variable which will be called game. If game = true then re call the the draw function. This will need to be in a new function which i will call loop. It will be called at the bottom of itself so it loops around all the time.
-* If game = false then it will stop running, and I want a leaderboard but thats a job for later. For now I will just have it to be able to be restarted using the I key. To do this I'll add a similar thing in the controller that I have for the spacebar, but instead for the R key
+* If game = false then it will stop running, and I want a leaderboard but thats a job for later. For now I will just have it to be able to be restarted using the R key. To do this I'll add a similar thing in the controller that I have for the spacebar, but instead for the R key
 * The game variable will be changed to false when the lives = 0.
 
 ### Then get the leaderboard going
