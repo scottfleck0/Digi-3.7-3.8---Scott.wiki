@@ -14,3 +14,6 @@ This page is for the last bit of the planning where I'm not 100% sure how I'm go
 
 ### Creating the floating objects
 * This was very similar to the pipes. I created an empty array and then pushed variables into it which grabbed a random y value so it sat in a random place on the y axis, and then an x variable which lines it up with the rightmost coin. I also gave it a random height and width so that the obstacles are different each time. Then to draw them i just ran a for loop almost identical to the pipes one but with different parameters for when to make a new obstacles etc. 
+
+### Have the Game stop and be able to be restarted when the character dies
+* I did this exactly how i thought i would, creating a new variable which is boolean on whether or not the game is running. This changes when the lives equal 0 and this sets off a new function called died which I'll explain shortly. I made another function called loop which calls draw and collision detection when the game equals true and then when it equals false it calls died. Died is a copy of the draw function with the movement stuff taken out, so it just draws whatever was left over and over without moving, this is good because it simulates that the game has stopped.
