@@ -17,3 +17,10 @@ This page is for the last bit of the planning where I'm not 100% sure how I'm go
 
 ### Have the Game stop and be able to be restarted when the character dies
 * I did this exactly how i thought i would, creating a new variable which is boolean on whether or not the game is running. This changes when the lives equal 0 and this sets off a new function called died which I'll explain shortly. I made another function called loop which calls draw and collision detection when the game equals true and then when it equals false it calls died. Died is a copy of the draw function with the movement stuff taken out, so it just draws whatever was left over and over without moving, this is good because it simulates that the game has stopped.
+
+### Having a leaderboard
+* I created the leaderboard by creating a new array called leaderboard, whenever the character died i pushed the score into the array and then sorted it so that the highest score was first in the array. This meant that when I actually wrote it i could just use a simple for loop and write scoreboard[i] which was super easy. Then I wrote scoreboard above this and press R to restart underneath.
+
+I had planned to bring images in at this point but I don't think I should yet. I'm going to bring audio in first and then images.
+
+### Bringing in audio
