@@ -24,3 +24,5 @@ This page is for the last bit of the planning where I'm not 100% sure how I'm go
 I had planned to bring images in at this point but I don't think I should yet. I'm going to bring audio in first and then images.
 
 ### Bringing in audio
+* I went to a [website](https://www.101soundboards.com/boards/10178-flappy-bird-sounds) which had a bunch of different sounds and found the sounds from the original flappy bird game, from here i downloaded them and used quicktime player to cut them shorter to ensure they would play properly in the game. I then put them in the audio folder in the folder for my game and wrote a few lines of code to bring them in.
+* I created new variables for each different type of sound and set them all to "new Audio();", this meant that the variable knew it was going to be a piece of audio. Then i wrote the variable name.src and write a path from the js file to the audio file. Then i went to the piece of the code where i want the audio to play and wrote the variable name.play();. 
