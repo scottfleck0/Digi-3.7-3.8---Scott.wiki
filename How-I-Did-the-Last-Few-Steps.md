@@ -28,6 +28,9 @@ I had planned to bring images in at this point but I don't think I should yet. I
 * I created new variables for each different type of sound and set them all to "new Audio();", this meant that the variable knew it was going to be a piece of audio. Then i wrote the variable name.src and write a path from the js file to the audio file. Then i went to the piece of the code where i want the audio to play and wrote the variable name.play();. 
 
 ### Bringing in images
-* I used a pixel editor to create images for each element of my game, this was the pipes, the bird, the coins and the obstacles. However after some feedback i decided to change to a bat flying through a cave rather than completely copying the aesthetic of the original flappy bird. SO the character is a bat, the pipes are rock looking things and the obstacles are dangerous pockets of gas.
+* I used a pixel editor to create images for each element of my game, this was the pipes, the bird, the coins and the obstacles. However after some feedback i decided to change to a bat flying through a cave rather than completely copying the aesthetic of the original flappy bird. So the character is a bat, the pipes are rock looking things and the obstacles are dangerous pockets of gas.
 * After creating these images, I used texture packer to turn them into sprite sheets which I then imported into my game and wrote bits of code to grab the certain part of the image I needed and display it where I wanted it. This meant changing the collision detection for everything and adding an animation code for the bat
 * I did the animation simply by using timeouts which is like a delay and I used these in a way which simulated animation.
+
+### Switching images
+* To switch out the images i simply changed the files and then changed the source for that image file and adjusted the part of the code which grabbed the specific part of the image that I wanted.
