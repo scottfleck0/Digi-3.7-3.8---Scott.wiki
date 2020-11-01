@@ -34,3 +34,6 @@ I had planned to bring images in at this point but I don't think I should yet. I
 
 ### Switching images
 * To switch out the images i simply changed the files and then changed the source for that image file and adjusted the part of the code which grabbed the specific part of the image that I wanted.
+
+### Creating a start screen
+* I just made a new boolean variable asking if the game had been started or not then in my loop which runs the game I added a new if statement which read if the game had been started or not, if it had not been started I had it run a new function called start screen in which was all the code to draw the start screen. This was just a series of writing words and drawing a few images of the obstacles and the fruit.
