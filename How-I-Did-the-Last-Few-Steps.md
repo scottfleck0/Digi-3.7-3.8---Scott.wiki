@@ -37,3 +37,6 @@ I had planned to bring images in at this point but I don't think I should yet. I
 
 ### Creating a start screen
 * I just made a new boolean variable asking if the game had been started or not then in my loop which runs the game I added a new if statement which read if the game had been started or not, if it had not been started I had it run a new function called start screen in which was all the code to draw the start screen. This was just a series of writing words and drawing a few images of the obstacles and the fruit.
+
+### Have the leaderboard have usernames
+* When the user dies and the score is added into the leaderboard and then sorted, I changed this to create a variable called user which gets set to a prompted input with the tex t"What is your name", this comes up as a box inthe window where the user can type into and I then set this input to the user.name, and set the user.score to the current score.
